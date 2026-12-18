@@ -8,9 +8,9 @@ old?.dispatchEvent(new W.Event('lune-exit'))
 old?.remove()
 const host=D.createElement('div')
 host.id=key
-host.style.cssText='all:initial;position:fixed;inset:0;pointer-events:none;z-index:2147483000'
+host.style.cssText='all:initial!important;display:block!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483000!important;overflow:visible!important;transform:none!important'
 const root=host.attachShadow({mode:'open'})
-D.body.append(host)
+D.documentElement.append(host)
 const $=s=>root.querySelector(s)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const scope=demo?'demo':'site'

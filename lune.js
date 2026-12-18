@@ -1,5 +1,5 @@
 ;(()=>{
-const css="*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#98aaba66 transparent}\n[hidden]{display:none!important}\n#wrap{--ink:#183346;--soft:#4e6578;--border:#ffffffac;--pane:#f4fbff75;--accent:#315c76;--bg:#dfebf4b8;--edge:#53718d26;--shadow:#20436422;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;letter-spacing:.02em}\n#wrap.dark{--ink:#edf6ff;--soft:#b2c6d8;--pane:#1d334980;--border:#e3f2ff30;--accent:#a0c9ec;--bg:#091420d4;--edge:#dbefff22;--shadow:#0004;color-scheme:dark}\nbutton,input{font:inherit;color:inherit;border:none;background:none;padding:0;min-width:0}\nbutton{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:36px;min-width:34px;border-radius:18px;transition:background .2s,transform .2s}\nbutton:hover{background:var(--edge)}\nbutton:active{transform:scale(.96)}\ninput:not([type=range]),form,.shelves button,#ball,header button,nav,.card{background:var(--pane);border:1px solid var(--border);box-shadow:0 8px 24px var(--shadow),inset 0 1px 1px #fff2;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}\n#ball{pointer-events:auto;position:fixed;right:14px;top:36%;width:48px;height:48px;border-radius:50%;background:var(--bg);touch-action:none}\naside{pointer-events:auto;position:fixed;display:flex;flex-direction:column;overflow:hidden;right:var(--offset,14px);top:50%;transform:translateY(-50%);height:min(805px,94dvh);width:min(394px,96vw);border:1px solid var(--border);border-radius:36px;background:linear-gradient(155deg,#ffffff50,transparent 47%),var(--bg);box-shadow:0 30px 80px #061a3338,inset 0 1px 1px #fff6;backdrop-filter:blur(35px) saturate(130%);-webkit-backdrop-filter:blur(35px) saturate(130%);animation:slide .32s ease-out}\n.dark aside{background:linear-gradient(155deg,#9ab6da2b,transparent 48%),var(--bg)}\n@keyframes slide{from{translate:100% 0;opacity:.3}}\n#sky{position:absolute;inset:0 0 auto;height:320px;z-index:-1;mask-image:linear-gradient(black 55%,transparent);opacity:.73}\n#sky svg{width:100%;height:100%}\n.dark #sky{opacity:.45;filter:brightness(.7) saturate(1.35)}\nheader,.line,nav,.shelves,form,.controls,#sets,.chip,#pair{display:flex;align-items:center}\nheader{gap:9px;padding:20px 20px 6px}\nheader button{width:36px}\nheader b{font:normal 23px Georgia,serif;letter-spacing:.11em;margin-right:auto}\nheader em{font:11px sans-serif;letter-spacing:.12em;margin-left:9px}\nmain{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 19px 18px}\nnav{margin:6px 17px max(16px,env(safe-area-inset-bottom));border-radius:28px;padding:5px}\nnav button{flex:1;height:42px;border-radius:24px;font-size:13px}\nnav button.on,.primary,.chosen,#play{background:var(--accent);color:var(--bg);color:white}\n.dark :is(nav button.on,.primary,.chosen,#play){color:#112639}\n.line{justify-content:space-between;gap:10px;margin:16px 2px 10px}\nsmall,p,summary{color:var(--soft);font-size:12px}\np{line-height:1.8}\nh2{font-size:23px;font-weight:550;letter-spacing:.04em;margin:5px 0 14px;overflow-wrap:anywhere}\n.card{border-radius:25px;padding:16px;margin:10px 0}\n#sets{gap:7px;flex-wrap:wrap}\n.chip{border-radius:20px;border:1px solid var(--border);max-width:100%;font-size:13px}\n.chip button:first-child{padding:0 5px 0 12px;overflow-wrap:anywhere}\n.chip svg{width:14px}\n#save{margin-top:14px}\nform,input:not([type=range]){border-radius:22px;width:100%;padding:0 14px;height:42px}\nform{padding:3px 4px 3px 13px}\nform input:not([type=range]){flex:1;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;height:34px}\ninput::placeholder{color:var(--soft);opacity:.85}\n.primary{padding:0 15px;white-space:nowrap}\n[role=switch],#songs button{display:flex;width:100%;justify-content:space-between;min-height:48px;border-radius:0;text-align:left;overflow-wrap:anywhere}\n[role=switch]+button,#songs button+button{border-top:1px solid var(--edge)}\ni{flex:none;width:38px;height:23px;background:#8698aa65;border-radius:24px;padding:3px}\ni:before{content:'';display:block;background:white;width:17px;height:17px;border-radius:50%;box-shadow:0 1px 4px #2343;transition:.2s}\n[aria-checked=true] i{background:var(--accent)}\n[aria-checked=true] i:before{translate:15px}\n#entries,#songs{padding:5px 16px}\n.duo{text-align:center;padding:8px 0 17px}\n#pair,.controls{justify-content:center}\n.face{width:78px;aspect-ratio:1;position:relative;border-radius:50%;background:#a4b9ce;display:grid;place-items:center;font:28px Georgia;color:white;border:3px solid #ffffffde;box-shadow:0 6px 16px #132c4850;overflow:hidden}\n.face:first-child{z-index:1;margin-right:-13px}\n.face img,.face svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n#names{font-size:20px;display:block;margin-top:9px;overflow-wrap:anywhere}\n.player{margin:14px 0}\n.player .line{margin:0}\n.art{width:55px;height:55px;border-radius:15px;background:linear-gradient(145deg,#a9c6d9,#244664);color:white;display:grid;place-items:center}\n.meta{flex:1;min-width:0}\n.meta>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.meta b{font-size:15px;font-weight:550}\n#seek{width:100%;height:4px;margin:20px 0 7px;accent-color:var(--accent);cursor:pointer;display:block}\n.controls{gap:27px}\n#play{width:46px;height:46px;border-radius:50%}\n.shelves{gap:10px}\n.shelves button{flex:1;height:46px}\n#songs button{min-height:56px;gap:13px}\n#note:not(:empty){position:absolute;bottom:86px;left:50%;translate:-50%;background:#172f44ee;color:white;padding:10px 18px;border-radius:20px;width:max-content;max-width:90%;pointer-events:none}\n@media(max-width:1000px){aside{right:14px}}\n@media(max-width:540px){aside{right:0;top:auto;bottom:0;transform:none;width:100%;height:92dvh;border-radius:30px 30px 0 0}input:not([type=range]){font-size:16px}header{padding-top:15px}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.folder+.folder,.folder+button,button+.folder{border-top:1px solid var(--edge)}\n.groupHead{display:flex;align-items:center;gap:5px}\n.groupHead [data-fold]{flex:1;justify-content:flex-start;min-height:52px;text-align:left;gap:10px}\n.groupHead b{overflow-wrap:anywhere;font-weight:550}\n.groupHead small{white-space:nowrap;font-variant-numeric:tabular-nums}\n.groupHead .power{width:44px;min-height:44px;justify-content:center}\n.chev{height:7px;width:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);flex:none;margin-left:3px}\n[aria-expanded=true] .chev{transform:rotate(45deg)}\n.children{padding:1px 0 6px 12px;border-left:1px solid var(--edge);margin:0 0 10px 6px}\n.children button span{flex:1}\n"
+const css="*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#98aaba66 transparent}\n[hidden]{display:none!important}\n#wrap{--ink:#183346;--soft:#4e6578;--border:#ffffffac;--pane:#f4fbff75;--accent:#315c76;--bg:#dfebf4b8;--edge:#53718d26;--shadow:#20436422;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;letter-spacing:.02em}\n#wrap.dark{--ink:#edf6ff;--soft:#b2c6d8;--pane:#1d334980;--border:#e3f2ff30;--accent:#a0c9ec;--bg:#091420d4;--edge:#dbefff22;--shadow:#0004;color-scheme:dark}\nbutton,input{font:inherit;color:inherit;border:none;background:none;padding:0;min-width:0}\nbutton{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:36px;min-width:34px;border-radius:18px;transition:background .2s,transform .2s}\nbutton:hover{background:var(--edge)}\nbutton:active{transform:scale(.96)}\ninput:not([type=range]),form,.shelves button,#ball,header button,nav,.card{background:var(--pane);border:1px solid var(--border);box-shadow:0 8px 24px var(--shadow),inset 0 1px 1px #fff2;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}\n#ball{pointer-events:auto;position:absolute;cursor:grab;width:48px;height:48px;border-radius:50%;background:var(--bg);touch-action:none}\naside{pointer-events:auto;position:absolute;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:36px;background:linear-gradient(155deg,#ffffff50,transparent 47%),var(--bg);box-shadow:0 30px 80px #061a3338,inset 0 1px 1px #fff6;backdrop-filter:blur(35px) saturate(130%);-webkit-backdrop-filter:blur(35px) saturate(130%);opacity:1}\n.dark aside{background:linear-gradient(155deg,#9ab6da2b,transparent 48%),var(--bg)}\n#sky{position:absolute;inset:0 0 auto;height:320px;z-index:-1;mask-image:linear-gradient(black 55%,transparent);opacity:.73}\n#sky svg{width:100%;height:100%}\n.dark #sky{opacity:.45;filter:brightness(.7) saturate(1.35)}\nheader,.line,nav,.shelves,form,.controls,#sets,.chip,#pair{display:flex;align-items:center}\nheader{gap:9px;padding:20px 20px 6px}\nheader button{width:36px}\nheader b{font:normal 23px Georgia,serif;letter-spacing:.11em;margin-right:auto}\nheader em{font:11px sans-serif;letter-spacing:.12em;margin-left:9px}\nmain{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 19px 18px}\nnav{margin:6px 17px 16px;border-radius:28px;padding:5px}\nnav button{flex:1;height:42px;border-radius:24px;font-size:13px}\nnav button.on,.primary,.chosen,#play{background:var(--accent);color:var(--bg);color:white}\n.dark :is(nav button.on,.primary,.chosen,#play){color:#112639}\n.line{justify-content:space-between;gap:10px;margin:16px 2px 10px}\nsmall,p,summary{color:var(--soft);font-size:12px}\np{line-height:1.8}\nh2{font-size:23px;font-weight:550;letter-spacing:.04em;margin:5px 0 14px;overflow-wrap:anywhere}\n.card{border-radius:25px;padding:16px;margin:10px 0}\n#sets{gap:7px;flex-wrap:wrap}\n.chip{border-radius:20px;border:1px solid var(--border);max-width:100%;font-size:13px}\n.chip button:first-child{padding:0 5px 0 12px;overflow-wrap:anywhere}\n.chip svg{width:14px}\n#save{margin-top:14px}\nform,input:not([type=range]){border-radius:22px;width:100%;padding:0 14px;height:42px}\nform{padding:3px 4px 3px 13px}\nform input:not([type=range]){flex:1;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;height:34px}\ninput::placeholder{color:var(--soft);opacity:.85}\n.primary{padding:0 15px;white-space:nowrap}\n[role=switch],#songs button{display:flex;width:100%;justify-content:space-between;min-height:48px;border-radius:0;text-align:left;overflow-wrap:anywhere}\n[role=switch]+button,#songs button+button{border-top:1px solid var(--edge)}\ni{flex:none;width:38px;height:23px;background:#8698aa65;border-radius:24px;padding:3px}\ni:before{content:'';display:block;background:white;width:17px;height:17px;border-radius:50%;box-shadow:0 1px 4px #2343;transition:.2s}\n[aria-checked=true] i{background:var(--accent)}\n[aria-checked=true] i:before{translate:15px}\n#entries,#songs{padding:5px 16px}\n.duo{text-align:center;padding:8px 0 17px}\n#pair,.controls{justify-content:center}\n.face{width:78px;aspect-ratio:1;position:relative;border-radius:50%;background:#a4b9ce;display:grid;place-items:center;font:28px Georgia;color:white;border:3px solid #ffffffde;box-shadow:0 6px 16px #132c4850;overflow:hidden}\n.face:first-child{z-index:1;margin-right:-13px}\n.face img,.face svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n#names{font-size:20px;display:block;margin-top:9px;overflow-wrap:anywhere}\n.player{margin:14px 0}\n.player .line{margin:0}\n.art{width:55px;height:55px;border-radius:15px;background:linear-gradient(145deg,#a9c6d9,#244664);color:white;display:grid;place-items:center}\n.meta{flex:1;min-width:0}\n.meta>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.meta b{font-size:15px;font-weight:550}\n#seek{width:100%;height:4px;margin:20px 0 7px;accent-color:var(--accent);cursor:pointer;display:block}\n.controls{gap:27px}\n#play{width:46px;height:46px;border-radius:50%}\n.shelves{gap:10px}\n.shelves button{flex:1;height:46px}\n#songs button{min-height:56px;gap:13px}\n#note:not(:empty){position:absolute;bottom:86px;left:50%;translate:-50%;background:#172f44ee;color:white;padding:10px 18px;border-radius:20px;width:max-content;max-width:90%;pointer-events:none}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.folder+.folder,.folder+button,button+.folder{border-top:1px solid var(--edge)}\n.groupHead{display:flex;align-items:center;gap:5px}\n.groupHead [data-fold]{flex:1;justify-content:flex-start;min-height:52px;text-align:left;gap:10px}\n.groupHead b{overflow-wrap:anywhere;font-weight:550}\n.groupHead small{white-space:nowrap;font-variant-numeric:tabular-nums}\n.groupHead .power{width:44px;min-height:44px;justify-content:center}\n.chev{height:7px;width:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);flex:none;margin-left:3px}\n[aria-expanded=true] .chev{transform:rotate(45deg)}\n.children{padding:1px 0 6px 12px;border-left:1px solid var(--edge);margin:0 0 10px 6px}\n.children button span{flex:1}\nheader{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}\nheader:active,#ball:active{cursor:grabbing;transform:none}\n#ball{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}\n#ball svg{pointer-events:none}\n.mobile #ball{opacity:.14;transition:opacity .14s}\n.mobile #ball:active,.mobile #ball:focus-visible{opacity:1}\n.mobile aside{background:#e6eff7;border-radius:25px;backdrop-filter:none;-webkit-backdrop-filter:none}\n.mobile.dark aside{background:#101e30}\n.mobile header{cursor:default;padding-top:13px}\n.mobile input:not([type=range]){font-size:16px}\n.mobile nav{margin:4px 10px 10px;flex:none}\n.mobile main{padding:6px 13px 12px}\n.mobile nav button{font-size:12px;gap:4px}\n@media(max-height:480px){header{padding:6px 14px!important}nav{margin:2px 10px 6px!important;padding:2px}nav button{height:36px}}\n"
 const demo = typeof getLoadedPresetName !== 'function' && window.__LUNE_PREVIEW__ === true
 const W = demo ? window : window.parent, D=W.document
 const frame=window.frameElement, key='lune-companion-v1'
@@ -10,9 +10,9 @@ old?.dispatchEvent(new W.Event('lune-exit'))
 old?.remove()
 const host=D.createElement('div')
 host.id=key
-host.style.cssText='all:initial;position:fixed;inset:0;pointer-events:none;z-index:2147483000'
+host.style.cssText='all:initial!important;display:block!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483000!important;overflow:visible!important;transform:none!important'
 const root=host.attachShadow({mode:'open'})
-D.body.append(host)
+D.documentElement.append(host)
 const $=s=>root.querySelector(s)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const scope=demo?'demo':'site'
@@ -168,7 +168,7 @@ function refresh(force=false){
  sig=next
  const matches=s=>prompts.length&&!powerDiff(model,s.power).length&&prompts.every(p=>s.values[p.id]===p.enabled)
  const active=sets.find(s=>s.name===selected&&matches(s))||sets.find(matches)
- $('#count').textContent=prompts.filter(p=>p.enabled).length+' / '+prompts.length+JSON.stringify(model.items,(k,v)=>k==='button'?!!v:k==='p'?null:v)+' 已开'
+ $('#count').textContent=prompts.filter(p=>p.enabled).length+' / '+prompts.length+' 已开'
  $('#active').textContent=active?.name||'自定义'
  $('#sets').innerHTML=sets.map((s,i)=>`<div class="chip ${s===active?'chosen':''}"><button data-set="${i}">${s===active?'✓ ':''}${esc(s.name)}</button><button data-del="${i}" aria-label="删除配置">${i===deleting?'确认删除':icon('trash')}</button></div>`).join('')
  const q=$('#filter').value.trim().toLowerCase()
@@ -453,6 +453,97 @@ function setupRadio(){
  draw()
 }
 
+// Position against the parent page's visible viewport, never the script iframe.
+function setupViewport(){
+ const panel=$('aside'),ball=$('#ball'),bar=$('header'),wrap=$('#wrap')
+ const vv=W.visualViewport
+ const probe=D.createElement('div')
+ probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'
+ root.append(probe)
+ let mobile=false,drag=null,skipClick=false,raf=0
+ const positions=new Map()
+ const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
+ function viewport(){
+  const v=vv?.width&&vv.height?vv:null
+  const width=v?.width||W.innerWidth,height=v?.height||W.innerHeight
+  const style=W.getComputedStyle(probe)
+  const pad=k=>parseFloat(style['padding'+k])||0
+  const x=(v?.offsetLeft||0)+pad('Left'),y=(v?.offsetTop||0)+pad('Top')
+  const w=Math.max(1,width-pad('Left')-pad('Right')),h=Math.max(1,height-pad('Top')-pad('Bottom'))
+  mobile=w<=600||W.matchMedia('(pointer:coarse) and (max-width:1024px)').matches
+  wrap.classList.toggle('mobile',mobile)
+  return {x,y,w,h}
+ }
+ function place(el,v,width,height,x,y){
+  const rect=host.getBoundingClientRect()
+  const sx=rect.width/host.offsetWidth||1,sy=rect.height/host.offsetHeight||1
+  Object.assign(el.style,{
+   left:(clamp(x,v.x,v.x+v.w-width)-rect.left)/sx+'px',
+   top:(clamp(y,v.y,v.y+v.h-height)-rect.top)/sy+'px',
+   width:width/sx+'px',height:height/sy+'px'
+  })
+ }
+ function layout(){
+  if(dead)return
+  const v=viewport(),{x,y,w,h}=v
+  const b=positions.get(ball),p=positions.get(panel)
+  const size=Math.min(48,w,h)
+  place(ball,v,size,size,b?.x??x+w-size-10,b?.y??y+h*.36)
+  const width=mobile?w-12:Math.min(394,w-24)
+  const height=mobile?Math.min(h-12,Math.round(h*.93)):Math.min(805,h-24)
+  place(panel,v,width,height,mobile?x+6:p?.x??x+w-width-(demo&&w>1000?w*.12:14),
+    mobile?y+h-height-6:p?.y??y+(h-height)/2)
+  if(!panel.hidden){
+   const r=panel.getBoundingClientRect()
+   if(r.width<1||r.height<1||r.right<=x||r.left>=x+w||r.bottom<=y||r.top>=y+h){
+    panel.hidden=true;ball.hidden=false
+   }
+  }
+ }
+ function queue(){
+  if(!raf)raf=W.requestAnimationFrame(()=>{raf=0;layout()})
+ }
+ function listen(obj,event,fn,capture=false){
+  if(!obj)return
+  obj.addEventListener(event,fn,capture)
+  cleanups.push(()=>obj.removeEventListener(event,fn,capture))
+ }
+ for(const ev of ['resize','scroll'])listen(vv,ev,queue)
+ listen(W,'resize',queue)
+ listen(W,'orientationchange',queue)
+ cleanups.push(()=>W.cancelAnimationFrame(raf))
+ function start(e,el,handle){
+  if(e.button!==0||!e.isPrimary||drag)return
+  if(el===panel&&(mobile||e.target.closest('button')))return
+  skipClick=false
+  const r=el.getBoundingClientRect()
+  drag={el,id:e.pointerId,left:r.left,top:r.top,x:e.clientX,y:e.clientY,moved:false}
+  try{handle.setPointerCapture(e.pointerId)}catch{}
+  e.stopPropagation()
+ }
+ ball.onpointerdown=e=>start(e,ball,ball)
+ bar.onpointerdown=e=>start(e,panel,bar)
+ listen(W,'pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(!drag.moved&&Math.hypot(dx,dy)<5)return
+  drag.moved=true
+  positions.set(drag.el,{x:drag.left+dx,y:drag.top+dy})
+  layout()
+ },true)
+ function end(e){
+  if(!drag||e.pointerId!=null&&e.pointerId!==drag.id)return
+  skipClick=drag.el===ball&&drag.moved
+  const r=drag.el.getBoundingClientRect()
+  if(drag.moved)positions.set(drag.el,{x:r.left,y:r.top})
+  drag=null
+ }
+ for(const ev of ['pointerup','pointercancel','blur'])listen(W,ev,end,true)
+ ball.onclick=e=>{if(!skipClick||!e.detail)openPanel(true);skipClick=false}
+ layout()
+ return ()=>{layout();queue()}
+}
+
 function landscape(){
  let seed=19
  const rand=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -489,13 +580,15 @@ function tab(id){
  $('main').scrollTop=0
  if(id==='preset')refresh(true)
 }
+let reposition
 function openPanel(open){
  $('aside').hidden=!open
  $('#ball').hidden=open
+ reposition()
  if(open)refresh(true)
 }
 try{
- if(demo&&W.innerWidth>1000)$('#wrap').style.setProperty('--offset','12vw')
+ reposition=setupViewport()
  theme()
  setupPresets()
  setupGuard()
@@ -504,23 +597,6 @@ try{
  openPanel(demo)
  $('#theme').onclick=()=>{prefs.dark=!prefs.dark;theme();disk('prefs',prefs)}
  $('#close').onclick=()=>openPanel(false)
- const ball=$('#ball')
- let anchor,drag=false
- ball.onpointerdown=e=>{
-  drag=false
-  const box=ball.getBoundingClientRect()
-  anchor={x:e.clientX-box.left,y:e.clientY-box.top,start:e.clientY,left:e.clientX}
-  ball.setPointerCapture(e.pointerId)
- }
- ball.onpointermove=e=>{
-  if(!anchor)return
-  if(Math.hypot(e.clientY-anchor.start,e.clientX-anchor.left)>5)drag=true
-  if(!drag)return
-  ball.style.top=Math.max(4,Math.min(W.innerHeight-52,e.clientY-anchor.y))+'px'
-  ball.style.right=Math.max(4,Math.min(W.innerWidth-52,W.innerWidth-e.clientX+anchor.x-48))+'px'
- }
- ball.onpointerup=ball.onpointercancel=()=>{anchor=null}
- ball.onclick=e=>{if(!drag||!e.detail)openPanel(true)}
  $('nav').onclick=e=>{const id=e.target.closest('button')?.dataset.tab;if(id)tab(id)}
  root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')openPanel(false)})
  ticker=W.setInterval(()=>{

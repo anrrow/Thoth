@@ -2,7 +2,7 @@ const fs=require('fs')
 const read=f=>fs.readFileSync(f,'utf8')
 const write=(f,s)=>fs.writeFileSync(f,s+'\n')
 const css=JSON.stringify(read('glass.css'))
-const js=['shell','groups','presets','gate','sources','radio','mount'].map(x=>read(x+'.js')).join('\n')
+const js=['shell','groups','presets','gate','sources','radio','viewport','mount'].map(x=>read(x+'.js')).join('\n')
 const script=';(()=>{\nconst css='+css+'\n'+js+'\n})()'
 new Function(script)
 write('lune.js',script)

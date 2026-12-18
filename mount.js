@@ -34,13 +34,15 @@ function tab(id){
  $('main').scrollTop=0
  if(id==='preset')refresh(true)
 }
+let reposition
 function openPanel(open){
  $('aside').hidden=!open
  $('#ball').hidden=open
+ reposition()
  if(open)refresh(true)
 }
 try{
- if(demo&&W.innerWidth>1000)$('#wrap').style.setProperty('--offset','12vw')
+ reposition=setupViewport()
  theme()
  setupPresets()
  setupGuard()
@@ -49,23 +51,6 @@ try{
  openPanel(demo)
  $('#theme').onclick=()=>{prefs.dark=!prefs.dark;theme();disk('prefs',prefs)}
  $('#close').onclick=()=>openPanel(false)
- const ball=$('#ball')
- let anchor,drag=false
- ball.onpointerdown=e=>{
-  drag=false
-  const box=ball.getBoundingClientRect()
-  anchor={x:e.clientX-box.left,y:e.clientY-box.top,start:e.clientY,left:e.clientX}
-  ball.setPointerCapture(e.pointerId)
- }
- ball.onpointermove=e=>{
-  if(!anchor)return
-  if(Math.hypot(e.clientY-anchor.start,e.clientX-anchor.left)>5)drag=true
-  if(!drag)return
-  ball.style.top=Math.max(4,Math.min(W.innerHeight-52,e.clientY-anchor.y))+'px'
-  ball.style.right=Math.max(4,Math.min(W.innerWidth-52,W.innerWidth-e.clientX+anchor.x-48))+'px'
- }
- ball.onpointerup=ball.onpointercancel=()=>{anchor=null}
- ball.onclick=e=>{if(!drag||!e.detail)openPanel(true)}
  $('nav').onclick=e=>{const id=e.target.closest('button')?.dataset.tab;if(id)tab(id)}
  root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')openPanel(false)})
  ticker=W.setInterval(()=>{
