@@ -1,0 +1,17 @@
+{
+  "type": "script",
+  "enabled": true,
+  "name": "月汐 · LUNE",
+  "id": "856cf32f-c34c-4db8-b20e-9b7e2eaed548",
+  "button": {
+    "enabled": false,
+    "buttons": []
+  },
+  "data": {},
+  "export_with": {
+    "data": true,
+    "button": true
+  },
+  "info": "预设抽屉 · 音悦台 · 白羽守门人。请在酒馆助手的预设脚本中启用。切换预设后自动卸载，配置保存在此浏览器。",
+  "content": "import 'https://cdn.jsdelivr.net/gh/anrrow/Thoth@main/lune.js';"
+}
