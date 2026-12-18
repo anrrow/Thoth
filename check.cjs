@@ -39,6 +39,31 @@ const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs')
  await p.waitForSelector('[data-row="2"]')
  await click('[data-set="0"]')
  assert.deepEqual(await frame.evaluate(()=>rows.map(x=>x.enabled)),[true,false,true])
+ // Same dimensions as a large grouped preset. No actual prompt contents.
+ await frame.evaluate(()=>{
+  window.rows=Array.from({length:208},(_,i)=>({id:'r'+i,name:'entry'+i,enabled:i<84}))
+  const sizes=[18,14,48,11,32,7,28,13,22,7,6]
+  const groups=sizes.map((n,i)=>({id:'g'+i,name:'group'+i,collapsed:true,enabled:i!==6}))
+  let i=1
+  window.meta={groups,prompts:Object.fromEntries(sizes.flatMap((n,j)=>Array.from({length:n},()=>['r'+i++,{groupId:'g'+j}])))}
+  window.getPreset=()=>structuredClone({prompts:rows,extensions:{baibaiToolkit:{presetPromptGroups:meta}}})
+ })
+ await p.waitForSelector('[data-fold="g10"]')
+ assert.equal(await txt('#count'),'84 / 208 已开')
+ assert.equal(await p.locator('.folder').count(),11)
+ await click('[data-fold="g0"]');await click('[data-fold="g2"]')
+ await frame.evaluate(()=>{
+  rows.push({id:'a',name:'new A',enabled:true},{id:'b',name:'new B',enabled:false})
+  meta.prompts.a={groupId:'g0'};meta.prompts.b={groupId:'g2'}
+ })
+ const member=(g,id)=>p.locator('.folder').filter({has:p.locator('[data-fold="'+g+'"]')}).locator('[data-id="'+id+'"]')
+ await member('g0','a').waitFor();await member('g2','b').waitFor()
+ assert.equal(await txt('#count'),'85 / 210 已开')
+ await frame.evaluate(()=>{meta.prompts.a.groupId='g2'})
+ await member('g2','a').waitFor()
+ assert.equal(await member('g0','a').count(),0)
+ assert.equal(await txt('#count'),'85 / 210 已开')
+ console.log('84/208, two inserts and membership-only move passed')
  await click('[data-tab=gate]')
  const check=()=>frame.evaluate(()=>{const data={model:'Gemini 4 Neon',messages:[{role:'assistant',content:'<think>a</think>b'}]};events.gen(data);return data.messages[0].content})
  assert.equal(await check(),'<think>a</think>b')

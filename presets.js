@@ -11,7 +11,7 @@ function refresh(force=false){
  sig=next
  const matches=s=>prompts.length&&!powerDiff(model,s.power).length&&prompts.every(p=>s.values[p.id]===p.enabled)
  const active=sets.find(s=>s.name===selected&&matches(s))||sets.find(matches)
- $('#count').textContent=prompts.filter(p=>p.enabled).length+' / '+prompts.length+JSON.stringify(model.items,(k,v)=>k==='button'?!!v:k==='p'?null:v)+' 已开'
+ $('#count').textContent=prompts.filter(p=>p.enabled).length+' / '+prompts.length+' 已开'
  $('#active').textContent=active?.name||'自定义'
  $('#sets').innerHTML=sets.map((s,i)=>`<div class="chip ${s===active?'chosen':''}"><button data-set="${i}">${s===active?'✓ ':''}${esc(s.name)}</button><button data-del="${i}" aria-label="删除配置">${i===deleting?'确认删除':icon('trash')}</button></div>`).join('')
  const q=$('#filter').value.trim().toLowerCase()
