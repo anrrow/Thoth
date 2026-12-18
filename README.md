@@ -13,3 +13,7 @@
 Node 20 或以上执行 node build.cjs 生成独立导入包、lune.js 和预览 index.html。传入已部署的 HTTPS 目录地址作为第一个参数可以再生成远程导入 JSON。选用支持跨域和 JavaScript MIME 的地址，例如固定到发布提交的 jsDelivr GitHub 地址。远程脚本拥有酒馆脚本权限，请只选可信版本。
 开发文件按 shell、presets、sources、radio、gate、mount、glass 分开维护。demo.js 只在预览页中使用。
 测试在装有 playwright 和 Chromium 的环境执行 node check.cjs。需要本机 Chromium 路径时设置 CHROME_PATH。示例歌曲由浏览器合成。
+
+## 柏柏工具箱分组
+
+读取当前预设的 baibaiToolkit.presetPromptGroups，按提示顺序显示分组。点组名展开，搜索会临时展开命中项。组内数字表示已选数量，整组关闭时保留单条开关。整组开关调用柏柏工具箱原有控件，受其保存策略影响；控件不可用时只显示组状态。改名、删除分组仍在柏柏里操作。新配置记录整组开关，旧配置沿用当前组状态。没有分组数据时显示普通列表。
